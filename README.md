@@ -4,7 +4,7 @@
 
 - 기준 URL: `https://asas907595-jpg.github.io/savings-dividend-kit`
 - 애드센스: `ca-pub-2724184968728867`
-- 문의: asas907593@gmail.com
+- 문의: asas907595@gmail.com
 
 ## 구성
 
