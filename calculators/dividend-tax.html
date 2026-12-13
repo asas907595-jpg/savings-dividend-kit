@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>배당소득세 계산기 · 금융소득 2,000만 원 종합과세 (국내·미국) | 머니플랜랩</title>
+  <meta name="description" content="국내 배당 15.4%, 미국 배당 원천징수 15%, 이자소득을 합산해 금융소득 2,000만 원 초과 여부와 추가 납부액·환급액을 계산합니다. 2026년 고배당 분리과세도 정리.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c1714">
+  <meta name="google-adsense-account" content="ca-pub-2724184968728867">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/savings-dividend-kit/calculators/dividend-tax.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="머니플랜랩">
+  <meta property="og:title" content="배당소득세·금융소득종합과세 계산기 | 머니플랜랩">
+  <meta property="og:description" content="배당과 이자를 합쳐 2,000만 원을 넘는지, 세금이 얼마인지 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/savings-dividend-kit/calculators/dividend-tax.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="shell">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="10" y="9" width="4" height="12" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="4" width="4" height="17" rx="1" fill="#d97706"/></svg>
+      </span>
+      <span>머니플랜<em>랩</em><small>MoneyPlan Lab</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="./index.html" data-nav="calculators">계산기</a>
+      <a href="../guides/index.html" data-nav="guides">가이드</a>
+      <a href="../about.html" data-nav="about.html">소개</a>
+      <a class="nav-cta" href="./parking-cma.html">이자 계산</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="calc-head">
+    <div class="shell">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span><a href="./index.html">계산기</a><span>/</span><strong>배당소득세·종합과세</strong>
+      </nav>
+      <h1>배당소득세 &amp; 금융소득종합과세 계산기</h1>
+      <p class="lede">국내 배당 15.4%, 미국 배당 원천징수 15%, 이자소득을 한곳에 모아 2,000만 원 기준을 넘는지 확인합니다. 넘으면 추가로 얼마를 내야 하는지(또는 돌려받는지)까지 계산합니다.</p>
+      <div class="meta-row">
+        <span>기준 <b>2026.12.13</b></span>
+        <span>종합과세 기준 <b>2,000만 원</b></span>
+        <span>누진세율 <b>6~45%</b></span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="shell">
+      <div class="workbench">
+        <div class="wb-form">
+          <div class="fhead">
+            <h2>2026년 금융소득 입력</h2>
+            <span class="hint">모두 세전·연간 금액</span>
+          </div>
+          <div class="fields">
+            <div class="field">
+              <label for="v-domestic">국내 배당금 <span>연</span></label>
+              <div class="input-wrap"><input class="control" id="v-domestic" type="number" inputmode="numeric" min="0" step="10000" value="10000000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="v-us">미국 배당금 <span>연 · 원화 환산</span></label>
+              <div class="input-wrap"><input class="control" id="v-us" type="number" inputmode="numeric" min="0" step="10000" value="5000000"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="v-interest">기타 금융소득 <span>이자 등</span></label>
+              <div class="input-wrap"><input class="control" id="v-interest" type="number" inputmode="numeric" min="0" step="10000" value="0"><span class="unit">원</span></div>
+            </div>
+            <div class="field">
+              <label for="v-otherbase">다른 종합소득 과세표준 <span>선택</span></label>
+              <div class="input-wrap"><input class="control" id="v-otherbase" type="number" inputmode="numeric" min="0" step="100000" value="0"><span class="unit">원</span></div>
+              <span class="hint">근로소득만 있다면 (총급여 − 소득공제)를 대략 넣으세요. 모르면 0으로 두면 최소 추정치가 됩니다.</span>
+            </div>
+            <div class="field span-2">
+              <label for="v-usrate">미국 원천징수율</label>
+              <div class="input-wrap"><select class="control" id="v-usrate">
+                <option value="15" selected>15% (한미 조세조약 · W-8BEN 제출)</option>
+                <option value="30">30% (조약 미적용 · W-8BEN 미제출)</option>
+              </select></div>
+            </div>
+          </div>
+          <p class="mini-note mt-2">미국 배당은 지급 시점에 미국에서 먼저 원천징수되고, 한국에서 15.4%를 계산할 때 그 세액을 외국납부세액으로 공제합니다. 그래서 실효 부담은 약 15.4%입니다. 계산기는 이 흐름을 그대로 반영합니다.</p>
+        </div>
+
+        <div class="wb-side">
+          <div class="result">
+            <div class="result-top"><span>예상 총 세금</span><span class="tag" id="v-badge">분리과세</span></div>
+            <div class="result-hero">
+              <p class="cap">금융소득에 부과되는 세금 합계</p>
+              <p class="big-num"><span class="krw" id="v-tax-total">2,310,000</span><small>원</small></p>
+            </div>
+            <div class="ledger">
+              <div class="lrow"><span class="l">금융소득 합계</span><span class="dots"></span><span class="r" id="v-financial">15,000,000원</span></div>
+              <div class="lrow"><span class="l">국내 배당 원천징수</span><span class="dots"></span><span class="r" id="v-dom-tax">1,540,000원</span></div>
+              <div class="lrow"><span class="l">미국 원천징수</span><span class="dots"></span><span class="r" id="v-us-tax">750,000원</span></div>
+              <div class="lrow"><span class="l">한국 추가분(0.4%)</span><span class="dots"></span><span class="r" id="v-us-extra">20,000원</span></div>
+              <div class="lrow"><span class="l">지방소득세</span><span class="dots"></span><span class="r" id="v-local">0원</span></div>
+              <div class="lrow"><span class="l">기납부 세액</span><span class="dots"></span><span class="r" id="v-prepaid">2,310,000원</span></div>
+              <div class="lrow big"><span class="l">추가 납부 / 환급</span><span class="dots"></span><span class="r pos" id="v-settle">0원</span></div>
+            </div>
+            <p class="result-note">세후 금융소득 <b id="v-net">12,690,000원</b> · 실효세율 <b id="v-eff">15.40%</b></p>
+          </div>
+
+          <div class="out-card">
+            <h3>2,000만 원 기준선</h3>
+            <div class="bar-track mt-2" style="height:14px">
+              <span class="bar-fill" id="v-gauge" style="width:75%"></span>
+            </div>
+            <p class="mini-note mt-1" id="v-gauge-text">금융소득 1,500만 원 · 기준까지 500만 원 남았습니다.</p>
+            <div class="callout gold mt-2" id="v-alert" style="font-size:0.83rem">
+              <span class="tt">분리과세 구간</span>
+              2,000만 원 이하이므로 원천징수 15.4%로 종결됩니다. 다만 건강보험 피부양자 기준(연 2,000만 원)과는 별개로 판단됩니다.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="shell">
+      <article style="max-width:780px">
+        <div class="sec-head">
+          <p class="kicker">2026 rules</p>
+          <h2>배당소득 과세, 2026년에 달라진 것</h2>
+        </div>
+        <p>배당소득은 이자소득과 합쳐 <strong>연 2,000만 원까지는 15.4% 분리과세</strong>로 끝납니다. 2,000만 원을 넘으면 근로·사업소득 등과 합산해 6~45% 누진세율로 다시 계산하는 <strong>금융소득종합과세</strong> 대상이 됩니다. 여기에 2026년 1월 1일 이후 지급받는 고배당기업 배당에는 분리과세 특례가 새로 적용됩니다.</p>
+
+        <h2>고배당기업 배당 분리과세(2026~2028년 지급분)</h2>
+        <p>배당성향 40% 이상이거나, 배당성향 25% 이상이면서 전년 대비 배당이 10% 이상 늘어난 코스피·코스닥 상장기업의 배당은 금융소득이 2,000만 원을 넘어도 다른 소득과 합산하지 않고 아래 세율로 분리과세됩니다. 자동 적용이 아니므로 <strong>종합소득세 신고 때 분리과세 신청서</strong>를 내야 합니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>과세표준</th><th>세율(국세)</th><th>지방소득세 포함</th></tr></thead>
+            <tbody>
+              <tr><td>2,000만 원 이하</td><td class="n">14%</td><td class="n">15.4%</td></tr>
+              <tr><td>2,000만 원 초과 ~ 3억 원 이하</td><td class="n">20%</td><td class="n">22%</td></tr>
+              <tr><td>3억 원 초과 ~ 50억 원 이하</td><td class="n">25%</td><td class="n">27.5%</td></tr>
+              <tr><td>50억 원 초과</td><td class="n">30%</td><td class="n">33%</td></tr>
+            </tbody>
+            <caption>2026년 세법 기준. 2026년 지급분은 2027년 5월 신고, 2029년 지급분은 2030년 5월 신고까지 한시 적용됩니다. 고배당기업 여부는 한국거래소 KIND 공시에서 확인할 수 있습니다.</caption>
+          </table>
+        </div>
+        <p>종합과세와 분리과세 중 유리한 쪽을 고를 수 있습니다. 다른 소득이 많아 과세표준이 5,000만 원을 넘으면 종합소득세율이 24% 이상으로 올라가므로, 20% 분리과세가 유리해지는 경우가 많습니다. 반대로 금융소득 외에 다른 소득이 거의 없다면 종합과세가 더 낮을 수 있습니다.</p>
+
+        <h2>국내 배당과 미국 배당, 세금 흐름이 다릅니다</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>국내 주식·ETF 배당</th><th>미국 상장 ETF 배당</th></tr></thead>
+            <tbody>
+              <tr><td>지급 시 원천징수</td><td>15.4% (소득세 14% + 지방세 1.4%)</td><td>미국에서 15% (W-8BEN 제출 시)</td></tr>
+              <tr><td>한국 과세</td><td>15.4%로 종결(2,000만 원 이하)</td><td>15.4% 계산 후 외국납부세액 15% 공제 → 0.4% 추가</td></tr>
+              <tr><td>실효 부담</td><td class="n em">15.4%</td><td class="n em">약 15.4%</td></tr>
+              <tr><td>2,000만 원 초과 시</td><td>종합과세(고배당은 분리과세 선택 가능)</td><td>종합과세(분리과세 특례 없음)</td></tr>
+            </tbody>
+            <caption>미국 원천징수율은 조약 적용 15% 기준입니다. W-8BEN을 제출하지 않으면 30%가 원천징수되어 실효 부담이 약 30.4%까지 올라갑니다.</caption>
+          </table>
+        </div>
+        <p>미국 배당은 달러로 지급되므로 <strong>환율이 오르면 원화 환산 배당금과 과세표준이 함께 늘어납니다</strong>. 1,000만 원어치 배당을 받았더라도 환율이 5% 오르면 과세 대상 원화 금액도 5% 늘어 2,000만 원 기준선에 더 가까워집니다. 연말에 금융소득 합계를 계산할 때는 실제 입금된 원화 금액을 기준으로 보는 편이 정확합니다.</p>
+
+        <h2>종합과세가 되면 세금만 오르지 않습니다</h2>
+        <p>금융소득이 2,000만 원을 넘으면 다음 해 5월에 종합소득세를 신고해야 하고, 소득세액의 10%인 지방소득세도 함께 늘어납니다. 건강보험에서도 직장가입자의 피부양자였다면 소득 요건(연 2,000만 원)을 넘는 순간 자격이 상실될 수 있습니다. 이자·배당은 합계 1,000만 원을 넘을 때 피부양자 소득에 포함되므로, 1,000만 원을 조금 넘긴 경우에도 계산이 필요합니다. 자세한 조건은 <a href="../guides/financial-income-2000.html">금융소득 2,000만 원 가이드</a>에 정리했습니다.</p>
+
+        <h3>기준을 넘어도 세금이 늘지 않는 경우: 비교과세</h3>
+        <p>금융소득이 2,000만 원을 넘었다고 해서 무조건 세금이 늘어나는 것은 아닙니다. 종합과세로 계산한 세액이 이미 원천징수된 15.4%보다 <strong>적으면 종합과세하지 않고 원천징수로 종결</strong>합니다(소득세법 제14조). 금융소득만 있고 다른 소득이 적은 경우에는 이 비교과세 덕분에 추가 납부가 0원이 되는 일이 흔합니다. 계산기에서 '원천징수 종결'로 표시되면 이 경우입니다.</p>
+        <p>반대로 근로소득이 커서 한계세율이 24%를 넘어가면 상황이 달라집니다. 근로 과세표준 7,000만 원에 금융소득 3,000만 원이 더해지면, 금융소득에 붙는 추가 세금은 약 475만 원(지방세 포함)으로 원천징수 462만 원보다 커집니다. 이때는 다음 해 5월에 차액을 내야 합니다.</p>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>종합소득 과세표준</th><th>세율</th><th>누진공제</th></tr></thead>
+            <tbody>
+              <tr><td>1,400만 원 이하</td><td class="n">6%</td><td class="n">0원</td></tr>
+              <tr><td>1,400만 ~ 5,000만 원</td><td class="n">15%</td><td class="n">1,260,000원</td></tr>
+              <tr><td>5,000만 ~ 8,800만 원</td><td class="n">24%</td><td class="n">5,760,000원</td></tr>
+              <tr><td>8,800만 ~ 1억 5,000만 원</td><td class="n">35%</td><td class="n">15,440,000원</td></tr>
+              <tr><td>1억 5,000만 ~ 3억 원</td><td class="n">38%</td><td class="n">19,940,000원</td></tr>
+              <tr><td>3억 ~ 5억 원</td><td class="n">40%</td><td class="n">25,940,000원</td></tr>
+              <tr><td>5억 ~ 10억 원</td><td class="n">42%</td><td class="n">35,940,000원</td></tr>
+              <tr><td>10억 원 초과</td><td class="n">45%</td><td class="n">65,940,000원</td></tr>
+            </tbody>
+            <caption>2026년 소득세 기본세율. 지방소득세 10%는 별도입니다. 계산기는 다른 소득 과세표준에 금융소득을 더한 세액에서 기존 세액을 빼는 방식으로 추가 부담을 추정합니다.</caption>
+          </table>
+        </div>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>금융소득이 정확히 2,000만 원이면 종합과세인가요?</summary>
+            <div class="a">아닙니다. '2,000만 원 초과'가 기준이므로 정확히 2,000만 원이면 분리과세로 종결됩니다. 1원이라도 넘으면 종합과세 대상이 됩니다.</div>
+          </details>
+          <details>
+            <summary>ISA에서 받은 배당도 2,000만 원에 포함되나요?</summary>
+            <div class="a">ISA는 계좌 안에서 발생한 순이익을 비과세 한도(일반형 200만 원, 서민형 400만 원)까지 비과세하고 초과분은 9.9%로 분리과세합니다. ISA 내부 소득은 금융소득종합과세 대상 금융소득에 합산하지 않는 구조입니다.</div>
+          </details>
+          <details>
+            <summary>해외 배당은 언제 원화로 바꿔 계산하나요?</summary>
+            <div class="a">배당 지급일의 환율로 원화 환산한 금액이 과세 기준이 됩니다. 원천징수와 신고 모두 원화 기준이므로, 환율이 크게 움직인 해에는 실제 입금액을 기준으로 합계를 확인하는 편이 안전합니다.</div>
+          </details>
+          <details>
+            <summary>미국에서 30%를 떼였다면 돌려받을 수 있나요?</summary>
+            <div class="a">W-8BEN을 제출하면 보통 15%로 조정되고, 이미 30%가 원천징수된 경우 초과분은 외국납부세액공제로 일부 상계됩니다. 다만 공제에는 한도가 있어 전액 돌려받는다고 단정할 수 없습니다.</div>
+          </details>
+          <details>
+            <summary>계산 결과와 실제 세금이 다를 수 있나요?</summary>
+            <div class="a">네. 계산기는 다른 소득을 '과세표준' 한 숫자로 단순화합니다. 실제로는 소득공제·세액공제·연금계좌 납입·기납부세액에 따라 달라지므로, 정확한 금액은 홈택스 모의계산이나 세무 전문가 확인이 필요합니다.</div>
+          </details>
+        </div>
+
+        <div class="callout gold">
+          <span class="tt">함께 보기</span>
+          ISA와 비과세종합저축으로 세율 자체를 낮추는 방법은 <a href="../guides/tax-free-isa.html">이자소득세 절세 가이드</a>, 미국 배당 ETF의 환율·원천징수는 <a href="../guides/us-dividend-tax.html">미국 고배당 ETF 가이드</a>를 참고하세요.
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="10" y="9" width="4" height="12" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="4" width="4" height="17" rx="1" fill="#d97706"/></svg>
+          </span>
+          <span>머니플랜<em>랩</em><small>MoneyPlan Lab</small></span>
+        </a>
+        <p>예금·적금·배당의 세후 숫자를 직접 확인하는 금융 계산 허브입니다.</p>
+      </div>
+      <div class="foot-col">
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="./parking-cma.html">파킹통장·CMA 일복리</a></li>
+          <li><a href="./deposit-savings.html">예금·적금 만기</a></li>
+          <li><a href="./dividend-tax.html">배당소득세·종합과세</a></li>
+          <li><a href="./savings-ladder.html">풍차돌리기</a></li>
+          <li><a href="./protection-split.html">예금자보호 분산</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="../guides/index.html">가이드 전체</a></li>
+          <li><a href="../about.html">머니플랜랩 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-disc">본 사이트의 모든 계산 결과는 참고용 추정치이며, 금융상품 가입이나 투자에 대한 권유가 아닙니다. 머니플랜랩은 금융상품 판매업자·투자자문업자가 아니며, 실제 금리·세율·보호 여부는 금융회사 약관과 관계 법령, 국세청 안내를 기준으로 확인하세요.</div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> 머니플랜랩 · 문의 <a href="mailto:asas907593@gmail.com">asas907593@gmail.com</a></span>
+      <span>기준일 2026.12.13</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/core-calc.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/ui-dividend.js"></script>
+</body>
+</html>

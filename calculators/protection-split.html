@@ -1,0 +1,228 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>예금자보호 한도 1억 원 분산 계산기 (2025.9~) | 머니플랜랩</title>
+  <meta name="description" content="2025년 9월 1일부터 예금자보호 한도는 1인당 1억 원입니다. 총예치금을 몇 곳에 나눠야 전액 보호되는지, 보호되지 않는 초과 금액은 얼마인지 계산합니다.">
+  <meta name="robots" content="index, follow">
+  <meta name="theme-color" content="#0c1714">
+  <meta name="google-adsense-account" content="ca-pub-2724184968728867">
+  <link rel="canonical" href="https://asas907595-jpg.github.io/savings-dividend-kit/calculators/protection-split.html">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-2724184968728867" crossorigin="anonymous"></script>
+  <link rel="icon" type="image/svg+xml" href="../assets/favicon.svg">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="머니플랜랩">
+  <meta property="og:title" content="예금자보호 한도 1억 원 분산 계산기 | 머니플랜랩">
+  <meta property="og:description" content="금융회사별 1억 원 보호 한도 안에 들어오는지 계산합니다.">
+  <meta property="og:url" content="https://asas907595-jpg.github.io/savings-dividend-kit/calculators/protection-split.html">
+  <meta property="og:locale" content="ko_KR">
+  <meta name="twitter:card" content="summary">
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+<a class="skip" href="#main">본문 바로가기</a>
+
+<header class="site-head">
+  <div class="shell">
+    <a class="brand" href="../index.html">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="10" y="9" width="4" height="12" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="4" width="4" height="17" rx="1" fill="#d97706"/></svg>
+      </span>
+      <span>머니플랜<em>랩</em><small>MoneyPlan Lab</small></span>
+    </a>
+    <nav class="nav" aria-label="주요 메뉴">
+      <a href="./index.html" data-nav="calculators">계산기</a>
+      <a href="../guides/index.html" data-nav="guides">가이드</a>
+      <a href="../about.html" data-nav="about.html">소개</a>
+      <a class="nav-cta" href="./parking-cma.html">이자 계산</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+  <section class="calc-head">
+    <div class="shell">
+      <nav class="crumb" aria-label="위치">
+        <a href="../index.html">홈</a><span>/</span><a href="./index.html">계산기</a><span>/</span><strong>예금자보호 분산</strong>
+      </nav>
+      <h1>예금자보호 한도 분산 계산기</h1>
+      <p class="lede">한도는 금융회사별로 1인당 1억 원입니다. 같은 회사에 여러 계좌가 있어도 합산되므로, 총예치금과 기관 수로 보호되는 금액을 확인하세요.</p>
+      <div class="meta-row">
+        <span>한도 시행 <b>2025.9.1</b></span>
+        <span>1인당 <b>1억 원</b></span>
+        <span>원금 + 소정이자 합산</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="section tight">
+    <div class="shell">
+      <div class="workbench">
+        <div class="wb-form">
+          <div class="fhead">
+            <h2>내 예치금 입력</h2>
+            <span class="hint">보호 여부는 회사별 합산</span>
+          </div>
+          <div class="fields">
+            <div class="field span-2">
+              <label for="s-total">총 예치금 <span>원금 기준</span></label>
+              <div class="input-wrap"><input class="control" id="s-total" type="number" inputmode="numeric" min="0" step="1000000" value="300000000"><span class="unit">원</span></div>
+              <span class="hint">예금·적금·파킹통장 등 보호대상 상품의 원금 합계입니다.</span>
+            </div>
+            <div class="field">
+              <label for="s-count">나눠 둘 금융회사 수</label>
+              <div class="input-wrap"><input class="control" id="s-count" type="number" inputmode="numeric" min="1" max="20" step="1" value="2"><span class="unit">곳</span></div>
+            </div>
+            <div class="field">
+              <label>1인당 보호 한도</label>
+              <div class="input-wrap"><input class="control" id="s-limit" type="number" value="100000000" readonly aria-readonly="true"><span class="unit">원</span></div>
+              <span class="hint">2025년 9월 1일부터 적용되는 한도입니다.</span>
+            </div>
+          </div>
+          <p class="mini-note mt-2">계산은 <strong>기관별 균등 분산</strong>을 가정합니다. 실제로는 회사마다 예치금이 다르므로, 한 곳에 1억 원을 넘기지 않는지 회사별로 확인해야 합니다. 같은 금융회사 안의 여러 계좌는 합산해 1억 원이 적용됩니다.</p>
+
+          <div class="mt-3">
+            <div class="bar-track" style="height:16px">
+              <span class="bar-fill" id="s-bar" style="width:100%"></span>
+            </div>
+            <p class="mini-note mt-1" id="s-bar-text">기관당 1억 5,000만 원 · 한도 대비 150%</p>
+          </div>
+        </div>
+
+        <div class="wb-side">
+          <div class="result">
+            <div class="result-top"><span>전액 보호까지</span><span class="tag" id="s-tag">2곳 필요</span></div>
+            <div class="result-hero">
+              <p class="cap">보호받지 못하는 금액</p>
+              <p class="big-num"><span class="krw" id="s-uncovered">100,000,000</span><small>원</small></p>
+            </div>
+            <div class="ledger">
+              <div class="lrow"><span class="l">기관당 예치금</span><span class="dots"></span><span class="r" id="s-per">150,000,000원</span></div>
+              <div class="lrow"><span class="l">기관당 보호액</span><span class="dots"></span><span class="r pos" id="s-protected-per">100,000,000원</span></div>
+              <div class="lrow"><span class="l">총 보호 금액</span><span class="dots"></span><span class="r pos" id="s-protected">200,000,000원</span></div>
+              <div class="lrow"><span class="l">보호 초과 금액</span><span class="dots"></span><span class="r neg" id="s-over">100,000,000원</span></div>
+              <div class="lrow big"><span class="l">필요한 기관 수</span><span class="dots"></span><span class="r gold" id="s-need">3곳</span></div>
+            </div>
+            <p class="result-note" id="s-note">2곳에 나눠도 기관당 1억 5,000만 원이라 5,000만 원씩 보호 한도를 넘습니다. 3곳으로 나누면 전액 보호됩니다.</p>
+          </div>
+
+          <div class="callout gold">
+            <span class="tt">보호되지 않는 상품</span>
+            증권사 CMA(RP·발행어음·MMF), 펀드, ETF, 후순위채, 변액보험의 최저보증 외 부분은 예금자보호 대상이 아닙니다. 종금형 CMA만 보호됩니다.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-paper">
+    <div class="shell">
+      <article style="max-width:780px">
+        <div class="sec-head">
+          <p class="kicker">Protection</p>
+          <h2>2025년 9월부터 한도가 1억 원이 됐습니다</h2>
+        </div>
+        <p>2001년 이후 24년 만에 예금자보호 한도가 5,000만 원에서 <strong>1억 원</strong>으로 올라갔습니다. 2025년 9월 1일 이후 영업정지·파산이 발생하면 예금자 1인당 원금과 소정의 이자를 합쳐 1억 원까지 보호받습니다. 2025년 8월 31일 이전에 가입한 예금도 가입 시점과 관계없이 1억 원까지 적용됩니다. 별도 신청은 필요 없습니다.</p>
+        <p>한도는 <strong>금융회사별</strong>로 적용됩니다. A은행에 9,000만 원, B은행에 8,000만 원이 있으면 각각 전액 보호됩니다. 반대로 A은행에 3,000만·4,000만·5,000만 원 계좌가 있으면 합계 1억 2,000만 원 중 1억 원만 보호되고, 2,000만 원은 파산 절차에 참여해 일부를 배당받는 구조입니다. 그래서 '계좌 수'가 아니라 '회사별 합계'로 봐야 합니다.</p>
+
+        <h2>어디까지 보호되나</h2>
+        <div class="table-wrap">
+          <table class="tbl">
+            <thead><tr><th>구분</th><th>보호 여부</th><th>비고</th></tr></thead>
+            <tbody>
+              <tr><td>은행·저축은행 예·적금, 파킹통장</td><td class="em">보호</td><td>원금 + 소정이자, 회사별 1억 원</td></tr>
+              <tr><td>신협·농협·수협·산림조합·새마을금고</td><td class="em">보호</td><td>각 중앙회 기금으로 조합·금고별 1억 원</td></tr>
+              <tr><td>우체국 예금</td><td class="em">보호</td><td>별도 법령에 따라 보호</td></tr>
+              <tr><td>증권사 투자자예탁금</td><td class="em">보호</td><td>원금 + 예탁금 이용료</td></tr>
+              <tr><td>ISA·퇴직연금 중 예금 운용분</td><td class="em">보호</td><td>예금 등 보호상품으로 운용된 금액만</td></tr>
+              <tr><td>증권사 CMA(RP·발행어음·MMF)</td><td style="color:#b42318;font-weight:700">비보호</td><td>종금형 CMA만 보호</td></tr>
+              <tr><td>펀드·ETF·리츠</td><td style="color:#b42318;font-weight:700">비보호</td><td>운용실적에 따라 원금 손실 가능</td></tr>
+            </tbody>
+            <caption>2026년 12월 기준 예금보험공사·금융위원회 안내. 퇴직연금(DC·IRP)·연금저축·사고보험금은 일반예금과 별도로 각각 1억 원까지 보호됩니다.</caption>
+          </table>
+        </div>
+
+        <h2>3억 원이 있다면 어떻게 나눌까</h2>
+        <div class="flow">
+          <div class="flow-step"><div><div class="t">1곳당 1억 원 이하로 계산한다</div><div class="d">3억 원이면 최소 3곳입니다. 이자를 포함해 1억 원을 살짝 넘지 않도록 여유를 두고 9,500만~1억 원 단위로 맞추는 편이 안전합니다.</div></div></div>
+          <div class="flow-step"><div><div class="t">같은 그룹인지 확인한다</div><div class="d">은행과 증권사가 같은 금융그룹이어도 예금자보호는 회사 단위로 적용됩니다. 다만 신협·새마을금고는 개별 조합·금고가 보호 단위이므로, 이름이 비슷해도 별도로 계산됩니다.</div></div></div>
+          <div class="flow-step"><div><div class="t">금리만 보고 몰아 넣지 않는다</div><div class="d">저축은행 특판 금리가 1%포인트 높아도, 한도 초과분은 보호되지 않습니다. 1억 원 초과분의 기대수익과 보호 상실 위험을 함께 따져야 합니다.</div></div></div>
+          <div class="flow-step"><div><div class="t">만기와 인출 동선을 남긴다</div><div class="d">분산하면 관리할 계좌가 늘어납니다. 파킹통장 1곳은 즉시 인출용으로 남기고, 나머지는 만기를 나눠 두면 급할 때 하나만 깨면 됩니다.</div></div></div>
+        </div>
+
+        <h2>자주 묻는 질문</h2>
+        <div class="faq">
+          <details>
+            <summary>이자도 1억 원에 포함되나요?</summary>
+            <div class="a">네. 원금과 소정의 이자를 합쳐 1억 원까지 보호됩니다. 이자는 가입한 상품의 약정이율과 예금보험공사가 정한 공시이율 중 낮은 이율로 계산되므로, 약정이자가 그대로 모두 반영된다고 보기는 어렵습니다.</div>
+          </details>
+          <details>
+            <summary>신협과 새마을금고도 1억 원인가요?</summary>
+            <div class="a">네. 2025년 9월 1일부터 신협·농협·수협·산림조합·새마을금고의 예금보호한도도 1억 원으로 함께 상향됐습니다. 각 중앙회가 자체 기금으로 보호하며, 조합·금고별로 한도가 적용됩니다.</div>
+          </details>
+          <details>
+            <summary>CMA는 왜 보호되지 않나요?</summary>
+            <div class="a">RP형 CMA는 증권사가 보유한 채권을 담보로 되사는 조건의 투자상품이고, 발행어음형은 증권사의 신용으로 발행한 어음입니다. 예금처럼 원금 지급이 보장되지 않아 예금자보호 대상에서 제외됩니다. 증권계좌의 투자자예탁금은 보호됩니다.</div>
+          </details>
+          <details>
+            <summary>1억 원을 넘겨도 전혀 못 받나요?</summary>
+            <div class="a">1억 원 초과분은 예금보험금으로 받을 수 없지만, 해당 금융회사의 파산 절차에 채권자로 참여해 일부를 배당받을 수 있습니다. 회수율과 시점은 보장되지 않습니다.</div>
+          </details>
+        </div>
+
+        <div class="callout gold">
+          <span class="tt">함께 보기</span>
+          상호금융·저축은행의 금리와 안전성을 함께 비교하려면 <a href="../guides/deposit-protection.html">예금자보호 1억 원 가이드</a>를, 1억 원을 넘는 목돈의 세후 이자는 <a href="./deposit-savings.html">예금·적금 계산기</a>를 참고하세요.
+        </div>
+      </article>
+    </div>
+  </section>
+</main>
+
+<footer class="site-foot">
+  <div class="shell">
+    <div class="foot-grid">
+      <div>
+        <a class="brand" href="../index.html">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="13" width="4" height="8" rx="1" fill="#fff" opacity=".9"/><rect x="10" y="9" width="4" height="12" rx="1" fill="#fff" opacity=".9"/><rect x="17" y="4" width="4" height="17" rx="1" fill="#d97706"/></svg>
+          </span>
+          <span>머니플랜<em>랩</em><small>MoneyPlan Lab</small></span>
+        </a>
+        <p>예금·적금·배당의 세후 숫자를 직접 확인하는 금융 계산 허브입니다.</p>
+      </div>
+      <div class="foot-col">
+        <h4>계산기</h4>
+        <ul>
+          <li><a href="./parking-cma.html">파킹통장·CMA 일복리</a></li>
+          <li><a href="./deposit-savings.html">예금·적금 만기</a></li>
+          <li><a href="./dividend-tax.html">배당소득세·종합과세</a></li>
+          <li><a href="./savings-ladder.html">풍차돌리기</a></li>
+          <li><a href="./protection-split.html">예금자보호 분산</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>사이트</h4>
+        <ul>
+          <li><a href="../guides/index.html">가이드 전체</a></li>
+          <li><a href="../about.html">머니플랜랩 소개</a></li>
+          <li><a href="../privacy.html">개인정보처리방침</a></li>
+          <li><a href="../terms.html">이용약관</a></li>
+          <li><a href="../contact.html">문의하기</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="foot-disc">본 사이트의 모든 계산 결과는 참고용 추정치이며, 금융상품 가입이나 투자에 대한 권유가 아닙니다. 머니플랜랩은 금융상품 판매업자·투자자문업자가 아니며, 실제 금리·세율·보호 여부는 금융회사 약관과 관계 법령, 국세청 안내를 기준으로 확인하세요.</div>
+    <div class="foot-bottom">
+      <span>© <span data-year>2026</span> 머니플랜랩 · 문의 <a href="mailto:asas907593@gmail.com">asas907593@gmail.com</a></span>
+      <span>기준일 2026.12.13</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../js/core-calc.js"></script>
+<script src="../js/common.js"></script>
+<script src="../js/ui-protection.js"></script>
+</body>
+</html>
